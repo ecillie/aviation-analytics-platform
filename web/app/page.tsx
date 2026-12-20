@@ -1,3 +1,5 @@
+import LandingTabs from "./landing-tabs";
+
 export default function Home() {
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
@@ -9,6 +11,7 @@ export default function Home() {
           Explore and analyze aviation data in one place, turning flight and
           airport records into clear insights.
         </p>
+        <LandingTabs />
       </main>
     </div>
   );
