@@ -5,37 +5,37 @@ export const areas = [
     id: "flight-outlook",
     label: "Flight Outlook",
     description:
-      "Look ahead at expected flight volumes and schedules so you can see where air travel demand is heading.",
+      "Enter a flight number to see whether it's expected to leave on time, be delayed, or be cancelled, and how long a delay is likely to run.",
   },
   {
     id: "route-competition",
     label: "Route Competition",
     description:
-      "See which carriers compete on a route and how their capacity and frequency compare over time.",
+      "See which carriers fly a route, how much market share each holds, and how capacity and frequency change over time.",
   },
   {
     id: "fare-intelligence",
     label: "Fare Intelligence",
     description:
-      "Track how ticket prices move across routes and carriers to spot pricing trends and anomalies.",
+      "Explore historical fare trends on U.S. routes and see how carriers compare on price.",
   },
   {
     id: "operations-reliability",
     label: "Operations and Reliability",
     description:
-      "Measure on-time performance, delays, and cancellations to understand how dependably flights run.",
+      "Measure on-time performance, delays, and cancellations by airport, carrier, and route to see how dependably flights run.",
   },
   {
     id: "unified-pages",
-    label: "Unified Route and Airport Pages",
+    label: "Route and Airport Pages",
     description:
-      "Get a single page for each route and airport that brings its key metrics together in one view.",
+      "One page per route and airport that combines competition, fares, and reliability in a single view.",
   },
   {
     id: "about",
     label: "About",
     description:
-      "Learn what the platform is, where its aviation data comes from, and who it is built for.",
+      "Learn what the platform is, where its aviation data comes from, and who built it.",
   },
 ];
 
