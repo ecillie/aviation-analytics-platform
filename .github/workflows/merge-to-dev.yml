@@ -1,0 +1,36 @@
+name: Merge to dev
+
+on:
+  pull_request:
+    branches:
+      - dev
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    if: >-
+      github.event.pull_request.head.ref != 'Prod' &&
+      !startsWith(github.event.pull_request.head.ref, 'release/') &&
+      !startsWith(github.event.pull_request.head.ref, 'hotfix/')
+    uses: ./.github/workflows/checks.yml
+
+  merge:
+    name: Squash merge
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ vars.AVIATION_ANALYTICS_APP_CLIENT_ID }}
+          private-key: ${{ secrets.AVIATION_ANALYTICS_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Squash merge and delete branch
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr merge "$PR_NUMBER" --squash --delete-branch
