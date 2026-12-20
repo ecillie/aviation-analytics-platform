@@ -58,5 +58,8 @@ jobs:
   test:
     name: Test
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
     steps:
       - run: echo "No tests exist yet."
