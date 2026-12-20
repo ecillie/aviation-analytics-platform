@@ -1,8 +1,6 @@
 "use client";
 
-import { useState } from "react";
-
-const tabs = [
+export const areas = [
   {
     id: "flight-outlook",
     label: "Flight Outlook",
@@ -41,9 +39,14 @@ const tabs = [
   },
 ];
 
-export default function LandingTabs() {
-  const [selected, setSelected] = useState(tabs[0].id);
-  const active = tabs.find((tab) => tab.id === selected) ?? tabs[0];
+export default function LandingTabs({
+  activeId,
+  onSelect,
+}: {
+  activeId: string;
+  onSelect: (id: string) => void;
+}) {
+  const active = areas.find((tab) => tab.id === activeId) ?? areas[0];
 
   return (
     <div className="w-full">
@@ -52,8 +55,8 @@ export default function LandingTabs() {
         aria-label="Platform areas"
         className="flex flex-wrap justify-center gap-2"
       >
-        {tabs.map((tab) => {
-          const isSelected = tab.id === selected;
+        {areas.map((tab) => {
+          const isSelected = tab.id === active.id;
           return (
             <button
               key={tab.id}
@@ -62,7 +65,7 @@ export default function LandingTabs() {
               id={`tab-${tab.id}`}
               aria-selected={isSelected}
               aria-controls="landing-tabpanel"
-              onClick={() => setSelected(tab.id)}
+              onClick={() => onSelect(tab.id)}
               className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
                 isSelected
                   ? "border-black bg-black text-white dark:border-zinc-50 dark:bg-zinc-50 dark:text-black"
